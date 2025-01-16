@@ -9,5 +9,8 @@
 - import_playbook: ../cmn/setup_logrotate.yml
 - import_playbook: ../cmn/setup_unstaked_identity.yml
 - import_playbook: setup_firedancer.yml
+- import_playbook: setup_solv_service_init.yml
+- import_playbook: deploy_start_validator_sh_init.yml
 - import_playbook: setup_snapshot_finder.yml
 - import_playbook: start_firedancer.yml
+- import_playbook: start_solv.yml

@@ -2,7 +2,16 @@
 - name: Setup Firedancer
   hosts: all
   become: true
+  gather_facts: no
   become_user: solv
+  pre_tasks:
+    - name: Check if host name is firedancer
+      debug:
+        msg: "Skipping tasks because validator_type is not 'firedancer'"
+      when: hostvars[inventory_hostname].validator_type != 'firedancer'
+      ignore_errors: false
+      failed_when: hostvars[inventory_hostname].validator_type != 'firedancer'
+      tags: skip_check
   tasks:
     - name: Clone Firedancer repository
       git:
@@ -10,7 +19,7 @@
         dest: /home/solv/firedancer
         update: yes
         force: yes
-        version: v0.302.20104
+        version: v{{ hostvars[inventory_hostname].solana_version }}
 
     - name: Initialize git submodules
       command: git submodule update --init --recursive

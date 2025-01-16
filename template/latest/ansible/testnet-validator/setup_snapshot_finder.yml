@@ -2,6 +2,7 @@
 - name: Setup Solana Snapshot Finder
   hosts: all
   become: yes
+  gather_facts: no
   vars_files:
     - ~/.slv/inventory.testnet.validators.yml
   tasks:
