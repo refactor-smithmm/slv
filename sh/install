@@ -2,7 +2,7 @@
 
 set -e
 
-VERSION="0.4.1"
+VERSION="0.4.2"
 BASE_URL="https://storage.slv.dev/slv"
 
 detect_platform() {
@@ -137,5 +137,6 @@ install_dependencies() {
 
 install_dependencies
 install_slv
-cp -r ~/.slv/template/$VERSION/jinja/testnet-validator ~/.slv/testnet-validator
+mkdir -p ~/.slv/testnet-validator
+cp -r ~/.slv/template/$VERSION/jinja/testnet-validator/* ~/.slv/testnet-validator/
 
