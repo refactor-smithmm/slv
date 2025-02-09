@@ -15,13 +15,3 @@
         owner: solv
         group: solv
         mode: '0600'
-
-    - name: Copy vote key file
-      become: yes
-      become_user: root
-      copy:
-        src: '~/.slv/keys/{{ hostvars[inventory_hostname].vote_account }}.json'
-        dest: '/home/solv/testnet-vote-account-keypair.json'
-        owner: solv
-        group: solv
-        mode: '0600'

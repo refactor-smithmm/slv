@@ -7,7 +7,7 @@
       file:
         path: /etc/logrotate.d
         state: directory
-        mode: '0755'
+        mode: "0755"
         owner: root
         group: root
 
@@ -28,12 +28,15 @@
           }
         owner: root
         group: root
-        mode: '0644'
+        mode: "0644"
 
     - name: Test logrotate configuration
       command: logrotate --debug /etc/logrotate.conf
       register: logrotate_debug
-      failed_when: "'error' in logrotate_debug.stderr"
+      failed_when: >
+        logrotate_debug.rc != 0 or
+        ('error:' in logrotate_debug.stderr.lower())
+      changed_when: false
 
     - name: Debug logrotate test output
       debug:
@@ -41,3 +44,5 @@
 
     - name: Force logrotate to apply the new configuration
       command: logrotate -f /etc/logrotate.conf
+      register: logrotate_force
+      changed_when: true

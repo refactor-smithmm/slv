@@ -12,7 +12,7 @@ dynamic_port_range = "8900-9000"
 
 [rpc]
     port = 8899
-    full_api = true
+    full_api = false
     private = true
 
 [reporting]
@@ -43,27 +43,24 @@ dynamic_port_range = "8900-9000"
 
 [consensus]
     identity_path = "/home/solv/identity.json"
-    vote_account_path = "/home/solv/testnet-vote-account-keypair.json"
+    vote_account_path = "{{ vote_account }}"
     authorized_voter_paths = [
         "/home/solv/testnet-validator-keypair.json"
     ]
     snapshot_fetch = true
     genesis_fetch = true
     expected_genesis_hash = "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY"
-    expected_bank_hash = "BiGFLfFewfTB2asBRLjwRL6z7VNfuvYraS3H7RfQNCrf"
-    expected_shred_version = 64506
+    expected_bank_hash = "6A7U1X8WqnWRXWtqaxF15sSYHLT66j1ycBEyFigGwr2Z"
+    expected_shred_version = 64475
     known_validators = [
         "5D1fNXzvv5NjV1ysLjirC4WY92RNsVH18vjmcszZd8on",
     ]
 
-[layout]
-    affinity = "auto"
-    agave_affinity = "auto"
-    net_tile_count = 1
-    quic_tile_count = 1
-    verify_tile_count = 4
-    bank_tile_count = 2
-    shred_tile_count = 1
-
 [hugetlbfs]
     mount_path = "/mnt"
+
+[layout]
+     affinity = "auto"
+     agave_affinity = "auto"
+     verify_tile_count = 1
+     bank_tile_count = 1

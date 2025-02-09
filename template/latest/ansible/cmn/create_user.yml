@@ -67,3 +67,33 @@
         regexp: '^solv ALL=\(ALL\) NOPASSWD:ALL'
         line: "solv ALL=(ALL) NOPASSWD:ALL"
         validate: "visudo -cf %s"
+
+    - name: Ensure PubkeyAuthentication is enabled
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PubkeyAuthentication\s+.*'
+        line: "PubkeyAuthentication yes"
+      notify:
+        - restart ssh
+
+    - name: Ensure PasswordAuthentication is disabled
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication\s+.*'
+        line: "PasswordAuthentication no"
+      notify:
+        - restart ssh
+
+    - name: Ensure ChallengeResponseAuthentication is disabled
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?ChallengeResponseAuthentication\s+.*'
+        line: "ChallengeResponseAuthentication no"
+      notify:
+        - restart ssh
+
+  handlers:
+    - name: restart ssh
+      service:
+        name: ssh
+        state: restarted

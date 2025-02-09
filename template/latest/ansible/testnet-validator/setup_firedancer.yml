@@ -2,16 +2,7 @@
 - name: Setup Firedancer
   hosts: all
   become: true
-  gather_facts: no
   become_user: solv
-  pre_tasks:
-    - name: Check if host name is firedancer
-      debug:
-        msg: "Skipping tasks because validator_type is not 'firedancer'"
-      when: hostvars[inventory_hostname].validator_type != 'firedancer'
-      ignore_errors: false
-      failed_when: hostvars[inventory_hostname].validator_type != 'firedancer'
-      tags: skip_check
   tasks:
     - name: Clone Firedancer repository
       git:
@@ -19,38 +10,12 @@
         dest: /home/solv/firedancer
         update: yes
         force: yes
-        version: v{{ hostvars[inventory_hostname].solana_version }}
+        version: v{{ hostvars[inventory_hostname].version }}
 
     - name: Initialize git submodules
       command: git submodule update --init --recursive
       args:
         chdir: /home/solv/firedancer
-
-    - name: Install rustup
-      shell: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-      args:
-        chdir: /home/solv
-      become: yes
-      become_user: solv
-
-    - name: Ensure rustup is in PATH
-      shell: |
-        echo 'source $HOME/.cargo/env' >> ~/.bashrc
-        . $HOME/.cargo/env
-        export PATH="$HOME/.cargo/bin:$PATH"
-      args:
-        executable: /bin/bash
-      become: yes
-      become_user: solv
-
-    - name: Install Rust 1.81.0
-      shell: |
-        export PATH="$HOME/.cargo/bin:$PATH"
-        rustup install 1.81.0
-      args:
-        chdir: /home/solv/firedancer
-      become: yes
-      become_user: solv
 
     - name: Run deps.sh script with yes
       shell: |
@@ -66,8 +31,6 @@
       args:
         chdir: /home/solv/firedancer
         executable: /bin/bash
-      async: 3600
-      poll: 30
 
     - name: Create symbolic link for fdctl
       shell: sudo ln -s /home/solv/firedancer/build/native/gcc/bin/fdctl /usr/local/bin/fdctl
@@ -76,7 +39,7 @@
 
     - name: Create config.toml
       template:
-        src: ~/.slv/testnet-validator/firedancer-config.toml.j2
+        src: templates/firedancer-config.toml.j2
         dest: /home/solv/firedancer/firedancer-config.toml
         owner: solv
         group: solv
@@ -84,11 +47,13 @@
 
     - name: Generate start-firedancer.sh from template
       template:
-        src: ~/.slv/testnet-validator/start-firedancer.sh.j2
+        src: templates/start-firedancer.sh.j2
         dest: /home/solv/start-firedancer.sh
         mode: '0755'
         owner: solv
         group: solv
+      vars:
+        vote_account: '{{ hostvars[inventory_hostname].vote_account }}'
 
     - name: Create Firedancer systemd service file with sudo tee
       shell: |
@@ -120,7 +85,3 @@
       shell: sudo systemctl enable firedancer
       become: yes
       become_user: root
-
-    - name: Start Firedancer
-      shell: . ~/.profile && sudo systemctl start firedancer
-      register: command_output
