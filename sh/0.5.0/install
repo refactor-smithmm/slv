@@ -28,7 +28,7 @@ install_slv() {
   mkdir -p "$HOME/.slv"
   mkdir -p "$HOME/.slv/keys"
 
-  if [ "$platform" == "x86_64-pc-windows-msvc" ]; then
+  if [ "$platform" = "x86_64-pc-windows-msvc" ]; then
     INSTALL_DIR="$HOME/.local/bin"
     mkdir -p "$INSTALL_DIR"
   fi
@@ -63,11 +63,12 @@ install_slv() {
     sudo mkdir -p "$INSTALL_DIR"
   fi
 
-  if [ "$platform" == "x86_64-pc-windows-msvc" ]; then
-    sudo mv "$SLV_FILE" "$INSTALL_DIR/slv.exe"
-  else
-    sudo mv "$SLV_FILE" "$INSTALL_DIR/slv"
-    sudo chmod +x "$INSTALL_DIR/slv"
+  if [ "$platform" = "x86_64-apple-darwin" ]; then
+      SLV_FILE="$TEMP_DIR/slv-x86_64-apple-darwin-exe"
+  elif [ "$platform" = "x86_64-unknown-linux-gnu" ]; then
+      SLV_FILE="$TEMP_DIR/slv-x86_64-unknown-linux-gnu-exe"
+  elif [ "$platform" = "x86_64-pc-windows-msvc" ]; then
+      SLV_FILE="$TEMP_DIR/slv-x86_64-pc-windows-msvc.exe"
   fi
 
   echo "Cleaning up..."
@@ -77,7 +78,7 @@ install_slv() {
 
   echo "slv has been installed successfully!"
   echo "Ensure $INSTALL_DIR is in your PATH."
-  if [ "$platform" == "x86_64-pc-windows-msvc" ]; then
+  if [ "$platform" = "x86_64-pc-windows-msvc" ]; then
     echo "Windows users, add $INSTALL_DIR to your PATH manually."
   fi
   mkdir -p ~/.slv/keys
