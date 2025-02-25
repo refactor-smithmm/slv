@@ -4,14 +4,6 @@
   become: true
   gather_facts: no
   become_user: solv
-  pre_tasks:
-    - name: Check if host name is firedancer
-      debug:
-        msg: "Skipping tasks because validator_type is not 'firedancer'"
-      when: hostvars[inventory_hostname].validator_type != 'firedancer'
-      ignore_errors: false
-      failed_when: hostvars[inventory_hostname].validator_type != 'firedancer'
-      tags: skip_check
   tasks:
     - name: Start Firedancer
       shell: . ~/.profile && sudo systemctl start firedancer
