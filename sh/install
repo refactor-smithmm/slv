@@ -2,7 +2,7 @@
 
 set -e
 
-VERSION="0.6.4"
+VERSION="0.6.5"
 BASE_URL="https://storage.slv.dev/slv"
 
 # Detect the platform (Linux/macOS/Windows) based on 'uname'
