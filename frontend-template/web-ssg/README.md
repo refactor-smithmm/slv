@@ -50,11 +50,14 @@ First, run the development server:
 
 ```bash
 pnpm i
-pnpm dev
+pnpm web-ssg:dev
 ```
 
 Open [http://localhost:4242](http://localhost:4242) with your browser to see the
 result.
+
+Api is running on [http://localhost:4422](http://localhost:4422)
+
 
 ### GitHub Actions Deployment
 
@@ -65,6 +68,7 @@ For example:
 
 - `CLOUDFLARE_API_TOKEN`: Your Cloudflare API token
 - `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare account ID
+
 
 ### Add Components
 
