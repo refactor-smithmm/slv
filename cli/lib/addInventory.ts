@@ -7,6 +7,7 @@ import type { Inventory } from '@cmn/types/config.ts'
 import { getInventoryPath } from '@cmn/constants/path.ts'
 import {
   VERSION_FIREDANCER_TESTNET,
+  VERSION_SOLANA_MAINNET,
   VERSION_SOLANA_TESTNET,
 } from '@cmn/constants/version.ts'
 
@@ -39,6 +40,18 @@ const addInventory = async (
       console.log(colors.yellow(`⚠️ Identity account already exists`))
       return false
     }
+    const solana_cli = inventoryType === 'testnet_validators'
+      ? 'agave'
+      : 'agave'
+    const solana_version = inventoryType === 'testnet_validators'
+      ? VERSION_SOLANA_TESTNET
+      : VERSION_SOLANA_MAINNET
+    const validator_type = inventoryType === 'testnet_validators'
+      ? 'firedancer'
+      : 'jito'
+    const version = inventoryType === 'testnet_validators'
+      ? VERSION_FIREDANCER_TESTNET
+      : VERSION_SOLANA_MAINNET
     if (!inventory[inventoryType].hosts) {
       inventory[inventoryType].hosts = {
         [identityAccount]: {
@@ -49,10 +62,10 @@ const addInventory = async (
           identity_account: identityAccount,
           vote_account: '',
           authority_account: '',
-          solana_cli: 'agave',
-          solana_version: VERSION_SOLANA_TESTNET,
-          validator_type: 'firedancer',
-          version: VERSION_FIREDANCER_TESTNET,
+          solana_cli,
+          solana_version,
+          validator_type,
+          version,
         },
       }
     } else {
@@ -64,10 +77,10 @@ const addInventory = async (
         name: identityAccount,
         vote_account: '',
         authority_account: '',
-        solana_cli: 'agave',
-        solana_version: VERSION_SOLANA_TESTNET,
-        validator_type: 'firedancer',
-        version: VERSION_FIREDANCER_TESTNET,
+        solana_cli,
+        solana_version,
+        validator_type,
+        version,
       }
     }
     const inventoryPath = getInventoryPath(inventoryType)
