@@ -19,6 +19,10 @@
       args:
         executable: /bin/bash
 
+    - name: Make sure the ~/.slv/tower directory exists
+      shell: mkdir -p ~/.slv/tower
+      ignore_errors: yes
+
     - name: Download Tower File - Make Sure it overwrites the existing file if it exists at the destination
       ansible.builtin.fetch:
         src: /mnt/ledger/tower-1_9-{{ hostvars[inventory_hostname].identity_account }}.bin
