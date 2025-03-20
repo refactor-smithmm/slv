@@ -14,6 +14,7 @@ const addInventory = async (
 ) => {
   try {
     const inventory: Inventory = await genOrReadInventory(inventoryType)
+    // Initialize hosts if it's null or undefined
     if (!inventory[inventoryType].hosts) {
       inventory[inventoryType].hosts = {}
     }
@@ -22,30 +23,17 @@ const addInventory = async (
     const validator_type = inventoryType === 'testnet_validators'
       ? 'firedancer'
       : 'jito'
-    if (!inventory[inventoryType].hosts) {
-      inventory[inventoryType].hosts = {
-        [identityAccount]: {
-          name: identityAccount,
-          ansible_host: sshConnection.ip,
-          ansible_user: sshConnection.username,
-          ansible_ssh_private_key_file: sshConnection.rsa_key_path,
-          identity_account: identityAccount,
-          vote_account: '',
-          authority_account: '',
-          validator_type,
-        },
-      }
-    } else {
-      inventory[inventoryType].hosts[identityAccount] = {
-        ansible_host: sshConnection.ip,
-        ansible_user: sshConnection.username,
-        ansible_ssh_private_key_file: sshConnection.rsa_key_path,
-        identity_account: identityAccount,
-        name: identityAccount,
-        vote_account: '',
-        authority_account: '',
-        validator_type,
-      }
+
+    // Add the new host
+    inventory[inventoryType].hosts[identityAccount] = {
+      ansible_host: sshConnection.ip,
+      ansible_user: sshConnection.username,
+      ansible_ssh_private_key_file: sshConnection.rsa_key_path,
+      identity_account: identityAccount,
+      name: identityAccount,
+      vote_account: '',
+      authority_account: '',
+      validator_type,
     }
     const inventoryPath = getInventoryPath(inventoryType)
     await Deno.writeTextFile(inventoryPath, stringify(inventory))
