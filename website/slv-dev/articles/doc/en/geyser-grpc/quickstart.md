@@ -1,7 +1,7 @@
 ---
-id: rpc-quickstart
-title: Solana RPC - Quickstart
-description: SLV - Solana RPC - Quickstart
+id: geyser-grpc-quickstart
+title: Solana Geyser gRPC - Quickstart
+description: SLV - Solana Geyser gRPC - Quickstart
 ---
 
 Soon.

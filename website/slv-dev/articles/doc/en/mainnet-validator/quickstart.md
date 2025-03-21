@@ -1,5 +1,5 @@
 ---
-id: validator-quickstart
+id: mainnet-validator-quickstart
 title: Solana Mainnet Validator - Quickstart
 description: SLV - Solana Mainnet Validator - Quickstart
 ---
@@ -299,7 +299,7 @@ This command will change the identity key to the authorized identity key.
 
 ```bash
 Usage:   slv validator
-Version: 0.8.0        
+Version: 0.8.0
 
 Description:
 
@@ -307,22 +307,22 @@ Description:
 
 Options:
 
-  -h, --help  - Show this help.  
+  -h, --help  - Show this help.
 
 Commands:
 
-  init                - Initialize a new validator                                       
-  deploy              - Deploy Validators                                                
-  list                - List validators                                                  
-  set:identity        - Set Validator Identity                                           
+  init                - Initialize a new validator
+  deploy              - Deploy Validators
+  list                - List validators
+  set:identity        - Set Validator Identity
   set:unstaked        - Set Validator Identity to Unstaked Key Stop/Change Identity/Start
-  restart             - Stop and Start Validator                                         
-  setup:firedancer    - Setup Firedancer Validator - Testnet Only                        
-  setup:relayer       - Setup Jito Relayer - Mainnet Only                                
-  deploy:relayer      - Setup Jito Relayer - Mainnet Only                                
-  update:version      - Update Validator Version                                         
-  update:script       - Update Validator Startup Config                                  
-  apply               - Apply Ansiible Playbook                                          
-  update:allowed-ips  - Update allowed IPs for mainnet validator nodes                   
-  switch              - Switch Validator Identity - No DownTime Migration       
+  restart             - Stop and Start Validator
+  setup:firedancer    - Setup Firedancer Validator - Testnet Only
+  setup:relayer       - Setup Jito Relayer - Mainnet Only
+  deploy:relayer      - Setup Jito Relayer - Mainnet Only
+  update:version      - Update Validator Version
+  update:script       - Update Validator Startup Config
+  apply               - Apply Ansiible Playbook
+  update:allowed-ips  - Update allowed IPs for mainnet validator nodes
+  switch              - Switch Validator Identity - No DownTime Migration
 ```

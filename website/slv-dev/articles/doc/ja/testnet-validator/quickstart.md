@@ -1,7 +1,7 @@
 ---
-id: validator-quickstart
-title: Solana バリデータ - クイックスタート
-description: SLV - Solana バリデータ - クイックスタート
+id: testnet-validator-quickstart
+title: Solana テストネット バリデータ - クイックスタート
+description: SLV - Solana テストネット バリデータ - クイックスタート
 ---
 
 ## Installation & Validator Launch
