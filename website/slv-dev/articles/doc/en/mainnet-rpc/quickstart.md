@@ -1,7 +1,7 @@
 ---
-id: rpc-quickstart
-title: Solana RPC - Quickstart
-description: SLV - Solana RPC - Quickstart
+id: mainnet-rpc-quickstart
+title: Solana Mainnet RPC - Quickstart
+description: SLV - Solana Mainnet RPC - Quickstart
 ---
 
 Soon.

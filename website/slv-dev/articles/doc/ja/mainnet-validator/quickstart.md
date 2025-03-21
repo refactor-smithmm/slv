@@ -1,7 +1,7 @@
 ---
-id: validator-quickstart
+id: mainnet-validator-quickstart
 title: Solana メインネット バリデータ - クイックスタート
-description: SLV - Solana メインネットバリデータ - クイックスタート
+description: SLV - Solana メインネット バリデータ - クイックスタート
 ---
 
 ## はじめに
@@ -44,7 +44,6 @@ Solana のノードは高い CPU とメモリの要件があります。通常�
 
 そのため、デプロイ後に `slv v set:identity` を使用して認証済みのアイデンティティキーをセットしてください。
 
-
 ### Solana ネットワークを選択
 
 デプロイしたい Solana ネットワークを選択します。
@@ -63,7 +62,6 @@ slv v init
 ```bash
 ? What's the user for the server? (ubuntu) › ubuntu
 ```
-
 
 ### サーバーの IP アドレスを入力
 
@@ -84,7 +82,6 @@ slv v init
 ```
 
 その後、SLV がサーバーへの接続をチェックします。接続が成功すると、次のステップへ進みます。
-
 
 ### Solana バリデータタイプの選択
 
@@ -139,7 +136,6 @@ Snapshot URL を入力します。
 ```bash
 ? Enter Snapshot URL(Optional) () › http://
 ```
-
 
 ### Solana バリデータのアイデンティティキーを生成または設定
 
@@ -284,7 +280,7 @@ slv v set:identity -n mainnet --pubkey <your-identity-pubkey>
 
 ```bash
 Usage:   slv validator
-Version: 0.8.0        
+Version: 0.8.0
 
 Description:
 
@@ -292,22 +288,22 @@ Description:
 
 Options:
 
-  -h, --help  - Show this help.  
+  -h, --help  - Show this help.
 
 Commands:
 
-  init                - Initialize a new validator                                       
-  deploy              - Deploy Validators                                                
-  list                - List validators                                                  
-  set:identity        - Set Validator Identity                                           
+  init                - Initialize a new validator
+  deploy              - Deploy Validators
+  list                - List validators
+  set:identity        - Set Validator Identity
   set:unstaked        - Set Validator Identity to Unstaked Key Stop/Change Identity/Start
-  restart             - Stop and Start Validator                                         
-  setup:firedancer    - Setup Firedancer Validator - Testnet Only                        
-  setup:relayer       - Setup Jito Relayer - Mainnet Only                                
-  deploy:relayer      - Setup Jito Relayer - Mainnet Only                                
-  update:version      - Update Validator Version                                         
-  update:script       - Update Validator Startup Config                                  
-  apply               - Apply Ansiible Playbook                                          
-  update:allowed-ips  - Update allowed IPs for mainnet validator nodes                   
-  switch              - Switch Validator Identity - No DownTime Migration       
+  restart             - Stop and Start Validator
+  setup:firedancer    - Setup Firedancer Validator - Testnet Only
+  setup:relayer       - Setup Jito Relayer - Mainnet Only
+  deploy:relayer      - Setup Jito Relayer - Mainnet Only
+  update:version      - Update Validator Version
+  update:script       - Update Validator Startup Config
+  apply               - Apply Ansiible Playbook
+  update:allowed-ips  - Update allowed IPs for mainnet validator nodes
+  switch              - Switch Validator Identity - No DownTime Migration
 ```

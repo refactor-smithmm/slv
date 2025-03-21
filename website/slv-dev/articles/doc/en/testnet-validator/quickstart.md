@@ -1,7 +1,7 @@
 ---
-id: validator-quickstart
-title: Solana Validator Quickstart
-description: SLV - Solana Validator Quickstart
+id: testnet-validator-quickstart
+title: Solana Testnet Validator Quickstart
+description: SLV - Solana Testnet Validator Quickstart
 ---
 
 ## Installation & Validator Launch

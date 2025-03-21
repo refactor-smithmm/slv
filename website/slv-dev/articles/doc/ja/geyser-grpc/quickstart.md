@@ -1,7 +1,7 @@
 ---
-id: rpc-quickstart
-title: Solana RPC - クイックスタート
-description: SLV - Solana RPC - クイックスタート
+id: geyser-grpc-quickstart
+title: Solana Geyser gRPC - クイックスタート
+description: SLV - Solana Geyser gRPC - クイックスタート
 ---
 
 Soon.
