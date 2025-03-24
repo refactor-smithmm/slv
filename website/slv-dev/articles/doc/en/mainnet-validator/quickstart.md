@@ -32,7 +32,7 @@ When you run the `slv v init` command, you'll be asked if you already have a bar
 
 We'll proceed with the `yes` tutorial here.
 If you haven't set up a bare metal server yet, select `no`.
-Please refer to this [guide](/running-validator/validator-start) to secure a bare metal server.
+Please refer to this [guide](/en/doc/metal/quickstart) to secure a bare metal server.
 
 ## Deploy Solana Mainnet Jito Validator
 
@@ -280,8 +280,18 @@ Unlock fast connections and elevate your experience with your very own API key ð
 It's done! Your Solana Validator is now deployed. It will take some time to
 catch up with the Solana network.
 
-Next, you need to change the identity key from the unstaked key to the
-authorized identity key.
+
+### Debugging & Monitoring
+
+You can debug and monitor the Solana RPC node after deployment.
+
+```bash
+$ solv m
+```
+
+`solv` is an alias for `agave-validator -l /mnt/ledger`.
+This setting is added to `~/.profile` during the RPC node deployment.
+
 
 ### Change the Identity Key
 
