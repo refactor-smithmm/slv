@@ -33,7 +33,6 @@ Demo: https://web-ssg.slv.dev/
 - [React Email](https://react.email/)
 - [Tailwind CSS](https://tailwindcss.com/)
 
-
 ## Getting Started
 
 First, run the development server:
@@ -47,8 +46,6 @@ Open [http://localhost:4242](http://localhost:4242) with your browser to see the
 result.
 
 Api is running on [http://localhost:4422](http://localhost:4422)
-
-
 
 ### GitHub Actions Deployment
 
