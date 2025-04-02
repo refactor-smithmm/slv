@@ -65,7 +65,7 @@
 - import_playbook: create_overrides.yml
   when: validator_type in ['jito', 'firedancer']
 
-# Jito固有処理
+# Jito
 - import_playbook: deploy-start-validator-sh.yml
   when: validator_type == 'jito'
 
@@ -78,7 +78,7 @@
 - import_playbook: start-solv-service.yml
   when: validator_type == 'jito'
 
-# Firedancer固有処理
+# Firedancer
 - import_playbook: setup_firedancer.yml
   when: validator_type == 'firedancer'
 
