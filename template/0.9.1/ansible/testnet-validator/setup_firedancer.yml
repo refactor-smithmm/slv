@@ -1,7 +1,7 @@
 ---
 - name: Setup Firedancer
   hosts: all
-  become: true
+  become: yes
   become_user: solv
   vars_files:
     - ~/.slv/versions.yml
@@ -45,55 +45,47 @@
       delay: 10
 
     - name: Create symbolic link for fdctl
-      shell: sudo ln -s /home/solv/firedancer/build/native/gcc/bin/fdctl /usr/local/bin/fdctl
-      args:
-        creates: /usr/local/bin/fdctl
+      file:
+        src: /home/solv/firedancer/build/native/gcc/bin/fdctl
+        dest: /usr/local/bin/fdctl
+        state: link
+      become: yes
+      become_user: root
 
     - name: Create config.toml
       template:
         src: ~/.slv/testnet-validator/firedancer-config.toml.j2
-        dest: /home/solv/firedancer/firedancer-config.toml
+        dest: /home/solv/firedancer-config.toml
         owner: solv
         group: solv
-        mode: '0644'
-
-    - name: Generate start-firedancer.sh from template
-      template:
-        src: ~/.slv/testnet-validator/start-firedancer.sh.j2
-        dest: /home/solv/start-firedancer.sh
-        mode: '0755'
-        owner: solv
-        group: solv
+        mode: "0644"
       vars:
-        vote_account: '{{ hostvars[inventory_hostname].vote_account }}'
+        block_engine_region: "{{ hostvars[inventory_hostname].block_engine_region }}"
+        vote_account: "{{ hostvars[inventory_hostname].vote_account }}"
+        commission_bps: "{{ hostvars[inventory_hostname].commission_bps }}"
 
-    - name: Create Firedancer systemd service file with sudo tee
-      shell: |
-        echo "[Unit]
-        Description=Firedancer Solana
-        After=network.target
-        StartLimitIntervalSec=0
-
-        [Service]
-        Type=simple
-        Restart=always
-        RestartSec=1
-        User=solv
-        LimitNOFILE=1000000
-        LogRateLimitIntervalSec=0
-        ExecStart=/home/solv/start-firedancer.sh
-
-        [Install]
-        WantedBy=multi-user.target" | sudo tee /etc/systemd/system/firedancer.service > /dev/null
+    - name: Create Firedancer systemd service file with template
+      template:
+        src: ~/.slv/testnet-validator/firedancer.service.j2
+        dest: /etc/systemd/system/firedancer.service
+        owner: root
+        group: root
+        mode: "0644"
+        force: yes
       become: yes
-      become_user: solv
+      become_user: root
+      register: firedancer_service
+      notify: Reload systemd daemon
 
-    - name: Reload systemd daemon
-      command: systemctl daemon-reload
+    - name: Enable Firedancer
+      systemd:
+        name: firedancer
+        enabled: yes
       become: yes
       become_user: root
 
-    - name: Enable Firedancer
-      shell: sudo systemctl enable firedancer
+  handlers:
+    - name: Reload systemd daemon
+      command: systemctl daemon-reload
       become: yes
       become_user: root
